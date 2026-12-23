@@ -7,7 +7,7 @@ export function Container({
 }: HTMLAttributes<HTMLDivElement>) {
   return (
     <div
-      className={`mx-auto w-full max-w-6xl px-6 sm:px-8 ${className}`.trim()}
+      className={`mx-auto w-full max-w-[78rem] px-5 sm:px-8 ${className}`.trim()}
       {...rest}
     >
       {children}

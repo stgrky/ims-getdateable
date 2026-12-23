@@ -47,6 +47,9 @@ export default async function BlogIndexRoute({ searchParams }: BlogPageProps) {
 
   const totalPages = Math.max(1, Math.ceil(total / POSTS_PER_PAGE));
 
+  // Hidden until the first post is published in the Studio.
+  if (total === 0) notFound();
+
   // Out of range page (e.g. ?page=99 when only 1 page exists) → 404,
   // but page 1 with no posts is a valid empty state.
   if (page > 1 && page > totalPages) {
@@ -65,15 +68,8 @@ export default async function BlogIndexRoute({ searchParams }: BlogPageProps) {
           </Reveal>
           <Reveal delay={0.08}>
             <h1 className="mt-4 font-serif text-4xl leading-[1.1] tracking-tight text-[var(--color-foreground)] md:text-[3.4rem]">
-              Notes from the practice.
+              From the blog.
             </h1>
-          </Reveal>
-          <Reveal delay={0.16}>
-            <p className="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-[var(--color-muted)]">
-              On therapy, mental health, and the small practices that make a
-              difference. Written the way I&apos;d talk to you in session — in
-              plain language, without pretending to have all the answers.
-            </p>
           </Reveal>
         </Container>
       </section>

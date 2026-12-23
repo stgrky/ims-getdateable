@@ -1,137 +1,57 @@
-import type { Metadata } from "next";
-import {
-  Cormorant_Garamond,
-  Fraunces,
-  Inter,
-  Libre_Franklin,
-  Marcellus,
-  Mulish,
-  Plus_Jakarta_Sans,
-} from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Outfit, Plus_Jakarta_Sans } from "next/font/google";
 
+import { iconSrc } from "@/lib/brand";
 import { defaultSiteSettings } from "@/lib/site-defaults";
 import { safeFetch } from "@/sanity/client";
-import { urlFor } from "@/sanity/image";
 import { siteSettingsQuery } from "@/sanity/queries";
 import type { SiteSettings } from "@/sanity/types";
 
 import "./globals.css";
 
-// ── Font Library ── every pairing in TEMPLATES.md is loaded so the active
-// `data-fonts` value (set from Sanity) can switch the display/body fonts at
-// runtime with no rebuild. When a template is provisioned for a real client,
-// trim this list to just their chosen pairing to cut payload.
-const inter = Inter({
+// Outfit echoes the round, even letterforms of the wordmark.
+const outfit = Outfit({
   subsets: ["latin"],
-  variable: "--font-inter",
+  variable: "--font-outfit",
   display: "swap",
 });
-const cormorant = Cormorant_Garamond({
+const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  variable: "--font-cormorant",
-  display: "swap",
-});
-const libreFranklin = Libre_Franklin({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-libre-franklin",
-  display: "swap",
-});
-const fraunces = Fraunces({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  variable: "--font-fraunces",
-  display: "swap",
-});
-const marcellus = Marcellus({
-  subsets: ["latin"],
-  weight: ["400"],
-  variable: "--font-marcellus",
-  display: "swap",
-});
-const mulish = Mulish({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-mulish",
-  display: "swap",
-});
-const plusJakarta = Plus_Jakarta_Sans({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-plus-jakarta",
+  variable: "--font-jakarta",
   display: "swap",
 });
 
-const fontVariables = [
-  inter,
-  cormorant,
-  libreFranklin,
-  fraunces,
-  marcellus,
-  mulish,
-  plusJakarta,
-]
-  .map((font) => font.variable)
-  .join(" ");
+export const viewport: Viewport = { themeColor: "#fbf8f4" };
 
-// Read practice name + favicon from Sanity so the browser-tab title and icon
-// reflect whatever the therapist publishes in Studio. Falls back to defaults
-// when Sanity is unreachable or empty.
 export async function generateMetadata(): Promise<Metadata> {
-  const settings = await safeFetch<SiteSettings>(
-    siteSettingsQuery,
-    {},
-    defaultSiteSettings
-  );
-
-  const practiceName = settings.practiceName ?? "Therapy Practice";
+  const settings = await safeFetch<SiteSettings>(siteSettingsQuery, {}, defaultSiteSettings);
+  const name = settings.practiceName ?? "dateable()af";
   const description =
-    settings.tagline ??
-    "Compassionate, evidence-based therapy. A calm space for individuals, couples, and families.";
-
-  const faviconUrl = settings.favicon
-    ? urlFor(settings.favicon)?.width(512).height(512).fit("max").url()
-    : null;
+    "A weekly podcast about how people connect, hosted by therapist Dr. Sarah Kyle and researcher Rachel Howell, M.Ed. Dating, marriage, family, friendship and work.";
+  const icon = iconSrc(settings.favicon);
 
   return {
+    metadataBase: new URL("https://dateableaf.com"),
     title: {
-      default: practiceName,
-      template: `%s · ${practiceName}`,
+      default: `${name} | The relationship podcast`,
+      template: `%s | ${name}`,
     },
     description,
-    icons: faviconUrl
-      ? {
-          icon: [{ url: faviconUrl, sizes: "any" }],
-          apple: [{ url: faviconUrl }],
-        }
-      : undefined,
+    icons: { icon, apple: icon },
+    openGraph: {
+      type: "website",
+      siteName: name,
+      description,
+      images: [{ url: "/brand/cover.jpg", width: 1200, height: 1200, alt: `${name} podcast cover` }],
+    },
+    twitter: { card: "summary_large_image" },
   };
 }
 
-export default async function RootLayout({
-  children,
-}: Readonly<{ children: React.ReactNode }>) {
-  // Active theme is data-driven: the palette + font pairing chosen in Sanity
-  // set attributes on <html>, which globals.css maps to the --p-* / --f-*
-  // layers. Unknown/missing values fall through to the Sage + Cormorant
-  // defaults defined in :root.
-  const settings = await safeFetch<SiteSettings>(
-    siteSettingsQuery,
-    {},
-    defaultSiteSettings
-  );
-  const palette = settings.palette ?? "sage";
-  const fontPairing = settings.fontPairing ?? "cormorant";
-
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html
-      lang="en"
-      data-palette={palette}
-      data-fonts={fontPairing}
-      className={`${fontVariables} h-full antialiased`}
-    >
-      <body className="min-h-full flex flex-col">{children}</body>
+    <html lang="en" className={`${outfit.variable} ${jakarta.variable} h-full antialiased`}>
+      <body className="flex min-h-full flex-col">{children}</body>
     </html>
   );
 }

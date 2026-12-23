@@ -1,70 +1,58 @@
 import type { Metadata } from "next";
 
 import { Container } from "@/components/Container";
-import { Reveal } from "@/components/motion/Reveal";
-import { CtaBanner } from "@/components/site/CtaBanner";
-import { FounderBlock } from "@/components/site/FounderBlock";
-import { defaultAboutPage } from "@/lib/site-defaults";
+import { SanityImg } from "@/components/SanityImg";
+import { IdeaBand } from "@/components/site/IdeaBand";
+import { PageHero } from "@/components/site/PageHero";
+import { defaultAboutPage, defaultHomePage } from "@/lib/site-defaults";
 import { safeFetch } from "@/sanity/client";
-import { aboutPageQuery } from "@/sanity/queries";
-import type { AboutPage } from "@/sanity/types";
-
-export const dynamic = "force-dynamic";
+import { aboutPageQuery, homePageQuery } from "@/sanity/queries";
+import type { AboutPage, HomePage } from "@/sanity/types";
 
 export const metadata: Metadata = {
   title: "Origin Story",
+  description:
+    "Meet the hosts of Dateable AF: therapist Dr. Sarah Kyle and researcher Rachel Howell, M.Ed.",
+  alternates: { canonical: "/origin-story" },
 };
 
-async function getAbout() {
-  return safeFetch<AboutPage>(aboutPageQuery, {}, defaultAboutPage);
-}
-
 export default async function OriginStoryRoute() {
-  const page = await getAbout();
-  const founders = page.founders ?? [];
+  const [page, home] = await Promise.all([
+    safeFetch<AboutPage>(aboutPageQuery, {}, defaultAboutPage),
+    safeFetch<HomePage>(homePageQuery, {}, defaultHomePage),
+  ]);
 
   return (
     <>
-      {/* ── HERO ── */}
-      <section className="bg-[var(--color-surface)]">
-        <Container className="py-20 text-center md:py-28">
-          {page.eyebrow ? (
-            <Reveal>
-              <p className="text-[11px] font-medium tracking-[0.24em] uppercase text-[var(--color-accent-strong)]">
-                {page.eyebrow}
-              </p>
-            </Reveal>
-          ) : null}
-          <Reveal delay={0.08}>
-            <h1 className="mx-auto mt-4 max-w-3xl font-serif text-4xl font-bold leading-[1.05] tracking-tight text-[var(--color-foreground)] md:text-[3.2rem]">
-              {page.heading ?? "Our origin story"}
-            </h1>
-          </Reveal>
-          {page.intro ? (
-            <Reveal delay={0.16}>
-              <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-[var(--color-muted)]">
-                {page.intro}
-              </p>
-            </Reveal>
-          ) : null}
-        </Container>
-      </section>
-
-      {/* ── FOUNDERS ── */}
-      {founders.map((founder, i) => (
-        <FounderBlock
-          key={`${founder.name}-${i}`}
-          founder={founder}
-          index={i}
-        />
+      <PageHero heading={page.heading ?? "Our origin story"} intro={page.intro} />
+      {page.founders?.map((host, i) => (
+        <section key={host.name ?? i} className={i % 2 ? "bg-mist" : "bg-white"}>
+          <Container className="grid gap-x-16 gap-y-10 py-16 md:grid-cols-[0.8fr_1.2fr] md:py-28">
+            <div className="md:sticky md:top-28 md:self-start">
+              <SanityImg
+                image={host.portrait}
+                alt={host.portrait?.alt ?? host.name}
+                width={1000}
+                height={1250}
+                priority={i === 0}
+                sizes="(min-width: 768px) 38vw, 100vw"
+                className="aspect-[4/5] w-full rounded-2xl object-cover"
+              />
+            </div>
+            <div className="md:self-center">
+              <h2 className="display-2">{host.headline ?? host.name}</h2>
+              <div className="mt-8 max-w-[42rem] space-y-5 text-lg">
+                {(host.bio ?? "").split(/\n\s*\n/).filter(Boolean).map((text) => (
+                  <p key={text}>{text}</p>
+                ))}
+              </div>
+            </div>
+          </Container>
+        </section>
       ))}
-
-      <CtaBanner
-        heading="Now you know us. Come hang out."
-        body="The Dateable AF Podcast drops a new episode every week. Press play."
-        ctaLabel="Listen to the podcast"
-        ctaHref="/podcast"
-      />
+      {home.communityHeading ? (
+        <IdeaBand heading={home.communityHeading} body={home.communityBody} cta={home.communityCta} />
+      ) : null}
     </>
   );
 }

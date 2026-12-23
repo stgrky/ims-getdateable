@@ -120,7 +120,7 @@ export const homePage = defineType({
           fields: [
             { name: "title", type: "string", title: "Title" },
             { name: "body", type: "text", rows: 3, title: "Body" },
-            { name: "icon", type: "string", title: "Icon (emoji)" },
+            { name: "icon", type: "string", title: "Icon", hidden: true },
             { name: "ctaLabel", type: "string", title: "Link label" },
             { name: "href", type: "string", title: "Link" },
           ],

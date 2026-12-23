@@ -6,26 +6,9 @@ export type SanityImageWithAlt = SanityImage & {
   caption?: string;
 };
 
-export type PaletteName =
-  | "sage"
-  | "navy"
-  | "terracotta"
-  | "lavender"
-  | "teal"
-  | "dateable";
-
-export type FontPairingName =
-  | "cormorant"
-  | "libre-franklin"
-  | "fraunces"
-  | "marcellus"
-  | "plus-jakarta";
-
 export interface SiteSettings {
   practiceName?: string;
   tagline?: string;
-  palette?: PaletteName;
-  fontPairing?: FontPairingName;
   logo?: SanityImageWithAlt;
   favicon?: SanityImageWithAlt;
   email?: string;
@@ -33,7 +16,6 @@ export interface SiteSettings {
   addressLine?: string;
   socialLinks?: { label?: string; url?: string }[];
   footerText?: string;
-  stickyCta?: { label?: string; href?: string };
 }
 
 export interface Cta {
@@ -114,18 +96,6 @@ export interface AboutPage {
   founders?: Founder[];
 }
 
-export interface ServiceItem {
-  title?: string;
-  description?: string;
-  icon?: string;
-}
-
-export interface ServicesPage {
-  heading?: string;
-  intro?: string;
-  services?: ServiceItem[];
-}
-
 export interface ContactPage {
   heading?: string;
   intro?: string;
@@ -136,22 +106,11 @@ export interface ContactPage {
   hours?: { day?: string; time?: string }[];
 }
 
-export interface PodcastEpisode {
-  _id: string;
-  title?: string;
-  episodeNumber?: number;
-  spotifyUrl?: string;
-  publishedAt?: string;
-  guests?: string;
-  showNotes?: string;
-}
-
 export interface PodcastPage {
   eyebrow?: string;
   heading?: string;
   intro?: string;
   showUrl?: string;
-  featuredEpisode?: PodcastEpisode;
   platformLinks?: { label?: string; url?: string }[];
 }
 

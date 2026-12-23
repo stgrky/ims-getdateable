@@ -1,75 +1,78 @@
-import Link from "next/link";
+"use client";
 
-import type { SanityImageWithAlt } from "@/sanity/types";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useState } from "react";
 
 import { Container } from "./Container";
-import { SanityImg } from "./SanityImg";
+import { Wordmark } from "./Wordmark";
 
 const NAV_LINKS = [
-  { href: "/origin-story", label: "Origin Story" },
   { href: "/podcast", label: "Podcast" },
+  { href: "/origin-story", label: "Origin Story" },
   { href: "/contact", label: "Contact" },
 ];
 
-type Props = {
-  practiceName: string;
-  logo?: SanityImageWithAlt;
-};
+export function Header({ name, logo }: { name: string; logo: string | null }) {
+  const pathname = usePathname();
+  const [open, setOpen] = useState(false);
+  const current = (href: string) =>
+    pathname === href || pathname.startsWith(`${href}/`) ? ("page" as const) : undefined;
 
-export function Header({ practiceName, logo }: Props) {
   return (
-    <header className="sticky top-0 z-40 border-b border-[var(--color-subtle)]/60 bg-[var(--color-background)]/85 backdrop-blur">
-      <Container className="flex items-center justify-between gap-6 py-5">
-        <Link
-          href="/"
-          className="flex items-center text-[var(--color-foreground)]"
-          aria-label={practiceName}
-        >
-          {logo?.asset ? (
-            <SanityImg
-              image={logo}
-              alt={logo.alt ?? practiceName}
-              width={320}
-              height={80}
-              className="h-9 w-auto object-contain md:h-10"
-            />
-          ) : (
-            <span className="font-serif text-xl tracking-tight">
-              {practiceName}
-            </span>
-          )}
+    <header
+      className="sticky top-0 z-40 border-b border-line bg-cream"
+      onKeyDown={(e) => {
+        if (e.key === "Escape") setOpen(false);
+      }}
+    >
+      <Container className="flex h-[4.75rem] items-center justify-between gap-6">
+        <Link href="/" aria-label={`${name} home`} onClick={() => setOpen(false)}>
+          <Wordmark src={logo} name={name} className="h-7 sm:h-8" />
         </Link>
-        <nav className="hidden items-center gap-6 text-sm md:flex">
+        <nav aria-label="Main" className="hidden items-center gap-5 md:flex">
           {NAV_LINKS.map((link) => (
             <Link
               key={link.href}
               href={link.href}
-              className="text-[var(--color-muted)] transition hover:text-[var(--color-foreground)]"
+              aria-current={current(link.href)}
+              className="paren px-1 py-2 font-semibold"
             >
               {link.label}
             </Link>
           ))}
         </nav>
-        <Link
-          href="/podcast"
-          className="hidden rounded-full bg-[var(--color-accent)] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[var(--color-accent-strong)] md:inline-flex"
+        <button
+          type="button"
+          onClick={() => setOpen(!open)}
+          aria-expanded={open}
+          aria-controls="mobile-menu"
+          className="-mr-3 flex min-h-11 items-center gap-2 px-3 font-semibold md:hidden"
         >
-          Listen
-        </Link>
+          {open ? "Close" : "Menu"}
+          <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden>
+            <path d={open ? "M6 6l12 12M18 6L6 18" : "M4 8h16M4 16h16"} />
+          </svg>
+        </button>
       </Container>
-      <Container className="flex justify-between gap-4 pb-3 md:hidden">
-        <nav className="flex flex-wrap gap-x-4 gap-y-1 text-sm">
-          {NAV_LINKS.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              className="text-[var(--color-muted)] transition hover:text-[var(--color-foreground)]"
-            >
-              {link.label}
-            </Link>
-          ))}
-        </nav>
-      </Container>
+      <nav
+        id="mobile-menu"
+        aria-label="Mobile"
+        hidden={!open}
+        className="absolute inset-x-0 top-full border-b border-line bg-cream px-5 pb-6 shadow-[0_24px_40px_-24px_rgb(25_34_62/0.35)] md:hidden"
+      >
+        {NAV_LINKS.map((link) => (
+          <Link
+            key={link.href}
+            href={link.href}
+            aria-current={current(link.href)}
+            onClick={() => setOpen(false)}
+            className="block border-t border-line py-4 font-display text-2xl font-semibold"
+          >
+            {link.label}
+          </Link>
+        ))}
+      </nav>
     </header>
   );
 }

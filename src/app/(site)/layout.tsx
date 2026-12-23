@@ -1,49 +1,39 @@
 import { AnnouncementBar } from "@/components/AnnouncementBar";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
-import { CursorHalo } from "@/components/motion/CursorHalo";
-import { StickyCta } from "@/components/site/StickyCta";
+import { PlayerBar } from "@/components/player/PlayerBar";
+import { PlayerProvider } from "@/components/player/PlayerProvider";
+import { logoSrc } from "@/lib/brand";
 import { defaultAnnouncement, defaultSiteSettings } from "@/lib/site-defaults";
 import { safeFetch } from "@/sanity/client";
 import { announcementQuery, siteSettingsQuery } from "@/sanity/queries";
 import type { Announcement, SiteSettings } from "@/sanity/types";
 
-// Render every request fresh against Sanity so content edits in Studio
-// (publish/edit/delete) reflect on the live site immediately. The therapist
-// who owns this site should never need a developer to push an update.
+// Render every request fresh against Sanity so Studio edits show immediately.
 export const dynamic = "force-dynamic";
 
-async function getSiteSettings(): Promise<SiteSettings> {
-  return safeFetch<SiteSettings>(siteSettingsQuery, {}, defaultSiteSettings);
-}
-
-async function getAnnouncement(): Promise<Announcement> {
-  return safeFetch<Announcement>(announcementQuery, {}, defaultAnnouncement);
-}
-
-export default async function SiteLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default async function SiteLayout({ children }: { children: React.ReactNode }) {
   const [settings, announcement] = await Promise.all([
-    getSiteSettings(),
-    getAnnouncement(),
+    safeFetch<SiteSettings>(siteSettingsQuery, {}, defaultSiteSettings),
+    safeFetch<Announcement>(announcementQuery, {}, defaultAnnouncement),
   ]);
+  const name = settings.practiceName ?? "dateable()af";
+
   return (
-    <>
-      <CursorHalo />
+    <PlayerProvider>
+      <a
+        href="#main"
+        className="btn btn-orange fixed left-4 top-4 z-[60] -translate-y-24 focus:translate-y-0"
+      >
+        Skip to content
+      </a>
       <AnnouncementBar announcement={announcement} />
-      <Header
-        practiceName={settings.practiceName ?? "Therapy Practice"}
-        logo={settings.logo}
-      />
-      <main className="flex-1">{children}</main>
-      <Footer settings={settings} />
-      <StickyCta
-        label={settings.stickyCta?.label}
-        href={settings.stickyCta?.href}
-      />
-    </>
+      <Header name={name} logo={logoSrc(settings.logo, "light")} />
+      <main id="main" className="flex-1">
+        {children}
+      </main>
+      <Footer settings={settings} logo={logoSrc(settings.logo, "navy")} />
+      <PlayerBar />
+    </PlayerProvider>
   );
 }

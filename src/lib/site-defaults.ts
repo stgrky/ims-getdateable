@@ -5,11 +5,9 @@ import type {
   CommunityPage,
   ContactPage,
   HomePage,
-  PodcastEpisode,
   PodcastPage,
   PostListItem,
   RecentPost,
-  ServicesPage,
   SiteSettings,
   Testimonial,
 } from "@/sanity/types";
@@ -17,18 +15,14 @@ import type {
 export const defaultSiteSettings: SiteSettings = {
   practiceName: "dateable()af",
   tagline: "A podcast about relationships—decoded one hot mess at a time.",
-  palette: "dateable",
-  fontPairing: "plus-jakarta",
   email: "info@getdateable.com",
   phone: "(512) 507-3982",
   addressLine: "2111 Dickson Drive, Suite 33, Austin, TX 78704",
   socialLinks: [
-    { label: "Instagram", url: "#" },
-    { label: "Facebook", url: "#" },
-    { label: "TikTok", url: "#" },
+    { label: "Instagram", url: "https://www.instagram.com/dateable_af/" },
+    { label: "Facebook", url: "https://www.facebook.com/profile.php?id=61576914046718" },
   ],
   footerText: "Relationships, decoded. Made with humor and heart in Austin, TX.",
-  stickyCta: { label: "Listen to the podcast", href: "/podcast" },
 };
 
 export const defaultHomePage: HomePage = {
@@ -129,32 +123,6 @@ export const defaultAboutPage: AboutPage = {
   ],
 };
 
-export const defaultServicesPage: ServicesPage = {
-  heading: "Therapy services",
-  intro:
-    "Every person and every relationship is different. Sessions are tailored to what you need most right now — and the work shifts as you do.",
-  services: [
-    {
-      title: "Individual therapy",
-      description:
-        "One-on-one sessions for adults working through anxiety, depression, grief, life transitions, and self-discovery. Evidence-based approaches paired with warmth and a real human relationship.",
-      icon: "💬",
-    },
-    {
-      title: "Couples therapy",
-      description:
-        "Therapy for couples seeking better communication, deeper emotional connection, and skills to navigate conflict without losing each other in the process.",
-      icon: "🤝",
-    },
-    {
-      title: "Telehealth",
-      description:
-        "Secure, confidential video sessions from anywhere in Texas. Same care, your space — and easier to fit into a full life.",
-      icon: "🌿",
-    },
-  ],
-};
-
 export const defaultContactPage: ContactPage = {
   heading: "Let's connect",
   intro:
@@ -204,7 +172,6 @@ export const defaultCommunityPage: CommunityPage = {
 // Episodes come straight from the embedded Spotify show, so we don't seed
 // individual episode docs. Kept as an empty default; the podcast page's
 // "episode notes" section only renders if episodes exist in Sanity.
-export const defaultEpisodes: PodcastEpisode[] = [];
 
 export const defaultPodcastPage: PodcastPage = {
   eyebrow: "The Dateable AF Podcast",

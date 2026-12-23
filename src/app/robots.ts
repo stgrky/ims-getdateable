@@ -9,5 +9,6 @@ export default function robots(): MetadataRoute.Robots {
         disallow: ["/studio", "/studio/"],
       },
     ],
+    sitemap: "https://dateableaf.com/sitemap.xml",
   };
 }

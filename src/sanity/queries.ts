@@ -3,16 +3,13 @@ import { groq } from "next-sanity";
 export const siteSettingsQuery = groq`*[_type == "siteSettings"][0]{
   practiceName,
   tagline,
-  palette,
-  fontPairing,
   logo,
   favicon,
   email,
   phone,
   addressLine,
   socialLinks,
-  footerText,
-  stickyCta
+  footerText
 }`;
 
 export const homePageQuery = groq`*[_type == "homePage"][0]{
@@ -76,26 +73,13 @@ export const aboutPageQuery = groq`*[_type == "aboutPage"][0]{
   }
 }`;
 
-const episodeProjection = `{
-  _id,
-  title,
-  episodeNumber,
-  spotifyUrl,
-  publishedAt,
-  guests,
-  showNotes
-}`;
-
 export const podcastPageQuery = groq`*[_type == "podcastPage"][0]{
   eyebrow,
   heading,
   intro,
   showUrl,
-  platformLinks,
-  featuredEpisode->${episodeProjection}
+  platformLinks
 }`;
-
-export const allEpisodesQuery = groq`*[_type == "podcastEpisode"] | order(coalesce(episodeNumber, 0) desc, publishedAt desc)${episodeProjection}`;
 
 export const assessmentPageQuery = groq`*[_type == "assessmentPage"][0]{
   eyebrow,
@@ -114,16 +98,6 @@ export const communityPageQuery = groq`*[_type == "communityPage"][0]{
   points,
   ctaLabel,
   ctaHref
-}`;
-
-export const servicesPageQuery = groq`*[_type == "servicesPage"][0]{
-  heading,
-  intro,
-  services[]{
-    title,
-    description,
-    icon
-  }
 }`;
 
 export const contactPageQuery = groq`*[_type == "contactPage"][0]{

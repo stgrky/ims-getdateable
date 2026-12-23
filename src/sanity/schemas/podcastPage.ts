@@ -27,21 +27,13 @@ export const podcastPage = defineType({
       name: "showUrl",
       title: "Spotify show link",
       description:
-        "The podcast's main Spotify link (e.g. https://open.spotify.com/show/...). Embeds the full show with its episode list. Apple Podcasts / YouTube links also work.",
+        "The podcast's main Spotify link (e.g. https://open.spotify.com/show/...). Used for the Spotify buttons. Episodes appear on the site by themselves when you publish them.",
       type: "url",
-    }),
-    defineField({
-      name: "featuredEpisode",
-      title: "Featured episode",
-      description:
-        "Optional. Pinned at the top of the podcast page with its own player.",
-      type: "reference",
-      to: [{ type: "podcastEpisode" }],
     }),
     defineField({
       name: "platformLinks",
       title: "Also available on",
-      description: "Optional links to other platforms (Apple, YouTube, etc.).",
+      description: "Optional links to other platforms (YouTube, etc.). Spotify and Apple Podcasts are already shown.",
       type: "array",
       of: [
         {

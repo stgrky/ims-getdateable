@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 
 import { Container } from "@/components/Container";
 import { Reveal } from "@/components/motion/Reveal";
@@ -11,7 +12,7 @@ import type { AssessmentPage } from "@/sanity/types";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "The Dateability Assessment",
+  title: "The Relatability Assessment",
 };
 
 async function getAssessment() {
@@ -24,6 +25,8 @@ async function getAssessment() {
 
 export default async function AssessmentPageRoute() {
   const page = await getAssessment();
+  // Hidden until a Typeform link is added in the Studio.
+  if (!page.typeformUrl) notFound();
 
   return (
     <>
@@ -39,7 +42,7 @@ export default async function AssessmentPageRoute() {
           ) : null}
           <Reveal delay={0.08}>
             <h1 className="mt-4 font-serif text-4xl font-bold leading-[1.05] tracking-tight text-[var(--color-foreground)] md:text-[3.4rem]">
-              {page.heading ?? "The Dateability Assessment"}
+              {page.heading ?? "The Relatability Assessment"}
             </h1>
           </Reveal>
           {page.intro ? (

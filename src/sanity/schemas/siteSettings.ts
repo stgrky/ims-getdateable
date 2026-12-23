@@ -19,6 +19,8 @@ export const siteSettings = defineType({
     }),
     defineField({
       name: "palette",
+      // Kept so saved data stays valid. The design no longer uses it.
+      hidden: true,
       title: "Color palette",
       description:
         "The site's color scheme. Pick the one that best fits the practice.",
@@ -41,6 +43,8 @@ export const siteSettings = defineType({
     }),
     defineField({
       name: "fontPairing",
+      // Kept so saved data stays valid. The design no longer uses it.
+      hidden: true,
       title: "Font pairing",
       description: "Headline + body type for the whole site.",
       type: "string",
@@ -135,6 +139,8 @@ export const siteSettings = defineType({
     }),
     defineField({
       name: "stickyCta",
+      // Kept so saved data stays valid. The design no longer uses it.
+      hidden: true,
       title: "Sticky CTA",
       description:
         "Floating button that follows the visitor down the page after the hero. Leave blank to disable.",
